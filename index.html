@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zostaniesz moją Walentynką?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6e6; /* Jasny róż */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Zapobiega paskom przewijania przy ucieczce */
+        }
+        .container {
+            text-align: center;
+            position: relative;
+        }
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+        }
+        img {
+            width: 300px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .btn-group {
+            margin-top: 20px;
+        }
+        button {
+            font-size: 1.2rem;
+            padding: 10px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #yesBtn {
+            background-color: #4CAF50; /* Zielony */
+            color: white;
+        }
+        #noBtn {
+            background-color: #f44336; /* Czerwony */
+            color: white;
+            position: absolute; /* Kluczowe dla przesuwania */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="mainImage" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExd3Rhc28yaHh4YzY3dTBua3FwMHR5cXNna3RoeDFieGh6bWp0OHBubiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1wmOyZYoGzz003R03Y/giphy.gif" alt="Cute GIF">
+        
+        <h1 id="question">Czy zostaniesz moją Walentynką?</h1>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="acceptProposal()">TAK</button>
+            <button id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">NIE</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const mainImage = document.getElementById('mainImage');
+        const container = document.querySelector('.container');
+
+        // Funkcja uniku przycisku NIE
+        function dodgeButton() {
+            // Pobieramy wymiary okna i przycisku
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // Obliczamy losową pozycję, ale tak, by przycisk nie wyjechał poza ekran
+            const randomX = Math.random() * (windowWidth - btnWidth - 100); 
+            const randomY = Math.random() * (windowHeight - btnHeight - 100);
+
+            noBtn.style.position = 'fixed'; // Zmiana na fixed, by latał po całym ekranie
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Funkcja akceptacji (kliknięcie TAK)
+        function acceptProposal() {
+            question.innerText = "Yaaaaaaay ❤️";
+            // Zmiana GIFa na świętowanie
+            mainImage.src = "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExczB1OGtmejQ1enVibWxpZWI4em00ZncyNjZkMGN3c2Nya2U2a3drcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Zl7u48zLVFgLpRwq6f/giphy.gif"; 
+            
+            // Ukrywamy przyciski
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
